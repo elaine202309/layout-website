@@ -63,10 +63,11 @@ The logo mark is derived from the 1024px App Store icon: white becomes transpare
 
 ## Deployment
 
-Prepared for GitHub Pages at the root of a `layout-website` repository:
+Deployed to GitHub Pages:
 
-- Intended URL: `https://elaine202309.github.io/layout-website/`
-- Push to `main` and enable Pages (Deploy from a branch → `main` → `/root`).
+- Repository: `https://github.com/elaine202309/layout-website` (public, `main`, root)
+- Live URL: `https://elaine202309.github.io/layout-website/`
+- Pages is configured with Deploy from a branch → `main` → `/root`; pushing to `main` republishes automatically.
 - If a custom domain is added, create `CNAME` and replace **every** absolute URL in:
   `index.html`, `how-to-use.html`, `support.html`, `privacy.html`, `terms.html`,
   `sitemap.xml`, `robots.txt`, `llms.txt`, and the JSON-LD blocks.
@@ -88,6 +89,6 @@ Prepared for GitHub Pages at the root of a `layout-website` repository:
 2. **Legal entity / governing law.** Terms use the People's Republic of China. Change if the developer entity is registered elsewhere.
 3. **Support email.** `support@mxcode.com` is used across the site; confirm it is monitored.
 4. **App Store link & version.** The listing currently shows version 1.2.9. The guide references 1.2.9 — update when the app ships a new version.
-5. **Domain.** `elaine202309.github.io/layout-website` is a placeholder until the repository or custom domain is confirmed.
+5. **Domain.** The site is live at `https://elaine202309.github.io/layout-website/`. If a custom domain is used, add `CNAME` and replace all absolute URLs listed above.
 6. **Screenshots.** Site images come from the public App Store listing. Replace if the app UI changes; keep the same crops and rerun the image script.
 7. **Optional:** add localized copies (the app lists EN, FR, DE, IT, JA, KO, PT, RU, ZH-Hans, ZH-Hant, ES) or an App Store listing file like the AR Draw project.
