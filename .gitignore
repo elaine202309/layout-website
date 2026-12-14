@@ -1,0 +1,11 @@
+# Source images stay local; generated images are committed
+images/source/
+
+# QA helper used to emulate a narrow viewport
+tools/mobile-frame.html
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/

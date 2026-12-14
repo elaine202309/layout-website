@@ -1,0 +1,33 @@
+# Layout for Photo Collage
+
+Layout is a photo collage and editing app for iPhone. It cuts several photos into a designed layout — straight grids, diagonal splits, curves, diamonds and circles — then lets you adjust each frame, apply filters, add text and stickers, and export a post or Instagram Story.
+
+- App Store: https://apps.apple.com/us/app/layout-for-photo-collage/id6752599385
+- Developer: Layout (support@mxcode.com)
+- Platform: iPhone, iOS 16.6 or later
+- Price: free download; Layout Pro is an optional subscription
+- Languages on the App Store: English, French, German, Italian, Japanese, Korean, Portuguese, Russian, Simplified Chinese, Spanish, Traditional Chinese
+
+## Main features
+
+- Layouts sized for 2 to 5+ photos, including diagonal, curved, diamond and circular cuts
+- Canvas ratios for square feed posts, portrait posts and 9:16 Stories
+- 200 filters
+- Brightness, contrast, grain, HSL and curves
+- Per-frame crop, rotate, flip and skew
+- Square posts that show the full photo against a background
+- Editable background colors and images
+- Text, stickers, overlay and custom watermark
+- Designed templates for Stories and Reels covers
+
+## Pages
+
+- [Home](https://elaine202309.github.io/layout-website/): product overview and layout library
+- [How to use](https://elaine202309.github.io/layout-website/how-to-use.html): step-by-step collage guide and troubleshooting
+- [Support](https://elaine202309.github.io/layout-website/support.html): contact and subscription help
+- [Privacy](https://elaine202309.github.io/layout-website/privacy.html): photos are processed on the iPhone and are not uploaded
+- [Terms](https://elaine202309.github.io/layout-website/terms.html): license, subscriptions and acceptable use
+
+## Notes
+
+Layout is not affiliated with Apple, Instagram or Meta. App Store is a trademark of Apple Inc. Instagram is a trademark of Meta Platforms, Inc.

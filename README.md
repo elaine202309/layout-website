@@ -1,0 +1,93 @@
+# Layout for Photo Collage — website
+
+Static marketing site for **Layout for Photo Collage** (`id6752599385`), a collage and photo-editing app for iPhone.
+
+- Local folder: `C:\Users\elain\layout-website\`
+- Plain HTML + CSS + a small vanilla JS file. No framework, no build step.
+- English-only site. The App Store listing supports 11 languages; translations can be added later as language directories.
+
+## Preview
+
+```bash
+cd /c/Users/elain/layout-website
+python -m http.server 8099
+# open http://127.0.0.1:8099/
+```
+
+Development helpers:
+
+- `?static` — disable scroll-reveal so a full-page screenshot captures everything.
+
+## Pages
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Hero, interactive layout wall (filter by photo count), features, 3-step flow, editor studio, FAQ, CTA |
+| `how-to-use.html` | 6-step guide, five tips, troubleshooting |
+| `support.html` | Contact, common issues, subscription & billing help |
+| `privacy.html` | Privacy Policy (effective 2026-12-14) |
+| `terms.html` | Terms of Use (effective 2026-12-14) |
+| `404.html` | Not-found page for GitHub Pages |
+| `sitemap.xml`, `robots.txt`, `llms.txt` | SEO / crawler files |
+| `images/og-cover.png` | 1200×630 share card |
+
+## Brand & design
+
+- Palette follows the current App Store icon: crimson `#E84562`, with a warm sunset gradient `#E84562 → #FF6B4A → #FFB03A`.
+- Backgrounds: warm ivory `#FFFCF9` / peach `#FFF2ED`; dark sections use plum `#24121B`.
+- Display type is the system sans at heavy weight with tight tracking; the second hero line uses an italic serif (Palatino / Iowan / Georgia) for the editorial "cut-paper" feel.
+- The signature visual is the **layout wall**: 24 hand-built SVG cuts (straight, diagonal, curved, diamond, circle) that filter by photo count and fill with the brand gradient on hover.
+- Home page screenshots are real App Store screenshots placed in CSS phone frames. The hero story card is cropped from the 9:16 preview screenshot.
+
+## Images
+
+Source files live in `images/source/` and are gitignored.
+
+```bash
+node tools/prepare-images.js   # screenshots -> WebP, logo mark, favicons, touch icon
+node tools/make-qr.js          # App Store QR -> images/qr-appstore.svg
+```
+
+Regenerate the OG card with headless Chrome:
+
+```bash
+"/c/Program Files/Google/Chrome/Application/chrome.exe" \
+  --headless=new --disable-gpu --hide-scrollbars \
+  --force-device-scale-factor=1 --window-size=1200,630 \
+  --screenshot="C:\Users\elain\layout-website\images\og-cover.png" \
+  "file:///C:/Users/elain/layout-website/tools/og-card.html"
+```
+
+`tools/prepare-images.js` uses sharp from `C:/Users/elain/imgtool/node_modules/sharp`.
+The logo mark is derived from the 1024px App Store icon: white becomes transparent, the crimson mark is kept, so it sits cleanly on ivory and dark backgrounds.
+
+## Deployment
+
+Prepared for GitHub Pages at the root of a `layout-website` repository:
+
+- Intended URL: `https://elaine202309.github.io/layout-website/`
+- Push to `main` and enable Pages (Deploy from a branch → `main` → `/root`).
+- If a custom domain is added, create `CNAME` and replace **every** absolute URL in:
+  `index.html`, `how-to-use.html`, `support.html`, `privacy.html`, `terms.html`,
+  `sitemap.xml`, `robots.txt`, `llms.txt`, and the JSON-LD blocks.
+- The App Store links use `https://apps.apple.com/us/app/layout-for-photo-collage/id6752599385`.
+
+## Content rules used
+
+- iPhone only. Do not add iPad or Android claims.
+- iOS 16.6+ (matches `minimumOsVersion` from the App Store).
+- "200 filters" comes from the App Store description; do not invent layout counts, user numbers or ratings.
+- Layouts are described as "for 2, 3, 4, 5+" photos without claiming an exact library size.
+- Layout is free to download; Layout Pro is an optional subscription. No prices are stated on the site because they vary by storefront.
+- Marketing copy avoids promising a specific artistic result.
+- Layout is not affiliated with Apple, Instagram or Meta; trademark disclaimer is in every footer.
+
+## Before launch — verify
+
+1. **Privacy claims.** The policy states that photos are processed on-device and are not uploaded, that no account is required, and that photos are not used for advertising. Confirm this matches the build and the App Privacy answers in App Store Connect, and update the policy if any analytics, ads or upload feature is added.
+2. **Legal entity / governing law.** Terms use the People's Republic of China. Change if the developer entity is registered elsewhere.
+3. **Support email.** `support@mxcode.com` is used across the site; confirm it is monitored.
+4. **App Store link & version.** The listing currently shows version 1.2.9. The guide references 1.2.9 — update when the app ships a new version.
+5. **Domain.** `elaine202309.github.io/layout-website` is a placeholder until the repository or custom domain is confirmed.
+6. **Screenshots.** Site images come from the public App Store listing. Replace if the app UI changes; keep the same crops and rerun the image script.
+7. **Optional:** add localized copies (the app lists EN, FR, DE, IT, JA, KO, PT, RU, ZH-Hans, ZH-Hant, ES) or an App Store listing file like the AR Draw project.

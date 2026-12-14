@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elaine202309.github.io/layout-website/sitemap.xml
