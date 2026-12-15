@@ -66,11 +66,13 @@ The logo mark is derived from the 1024px App Store icon: white becomes transpare
 Deployed to GitHub Pages:
 
 - Repository: `https://github.com/elaine202309/layout-website` (public, `main`, root)
-- Live URL: `https://elaine202309.github.io/layout-website/`
+- Custom domain: `layout.mxcode.com` (committed in `CNAME`); live at `https://layout.mxcode.com/`
+- The old `https://elaine202309.github.io/layout-website/` URL 301-redirects to the custom domain.
 - Pages is configured with Deploy from a branch → `main` → `/root`; pushing to `main` republishes automatically.
-- If a custom domain is added, create `CNAME` and replace **every** absolute URL in:
+- All canonical, OG, JSON-LD, sitemap, robots and llms.txt URLs use `https://layout.mxcode.com/`. If the domain changes again, replace that prefix in:
   `index.html`, `how-to-use.html`, `support.html`, `privacy.html`, `terms.html`,
   `sitemap.xml`, `robots.txt`, `llms.txt`, and the JSON-LD blocks.
+- Google Search Console verification meta tag is in the home page `<head>`.
 - The App Store links use `https://apps.apple.com/us/app/layout-for-photo-collage/id6752599385`.
 
 ## Content rules used
@@ -89,6 +91,6 @@ Deployed to GitHub Pages:
 2. **Legal entity / governing law.** Terms use the People's Republic of China. Change if the developer entity is registered elsewhere.
 3. **Support email.** `support@mxcode.com` is used across the site; confirm it is monitored.
 4. **App Store link & version.** The listing currently shows version 1.2.9. The guide references 1.2.9 — update when the app ships a new version.
-5. **Domain.** The site is live at `https://elaine202309.github.io/layout-website/`. If a custom domain is used, add `CNAME` and replace all absolute URLs listed above.
+5. **Domain.** Live at `https://layout.mxcode.com/` via `CNAME`. If the domain changes, replace all absolute URLs listed above.
 6. **Screenshots.** Site images come from the public App Store listing. Replace if the app UI changes; keep the same crops and rerun the image script.
 7. **Optional:** add localized copies (the app lists EN, FR, DE, IT, JA, KO, PT, RU, ZH-Hans, ZH-Hant, ES) or an App Store listing file like the AR Draw project.

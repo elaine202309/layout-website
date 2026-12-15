@@ -22,11 +22,11 @@ Layout is a photo collage and editing app for iPhone. It cuts several photos int
 
 ## Pages
 
-- [Home](https://elaine202309.github.io/layout-website/): product overview and layout library
-- [How to use](https://elaine202309.github.io/layout-website/how-to-use.html): step-by-step collage guide and troubleshooting
-- [Support](https://elaine202309.github.io/layout-website/support.html): contact and subscription help
-- [Privacy](https://elaine202309.github.io/layout-website/privacy.html): photos are processed on the iPhone and are not uploaded
-- [Terms](https://elaine202309.github.io/layout-website/terms.html): license, subscriptions and acceptable use
+- [Home](https://layout.mxcode.com/): product overview and layout library
+- [How to use](https://layout.mxcode.com/how-to-use.html): step-by-step collage guide and troubleshooting
+- [Support](https://layout.mxcode.com/support.html): contact and subscription help
+- [Privacy](https://layout.mxcode.com/privacy.html): photos are processed on the iPhone and are not uploaded
+- [Terms](https://layout.mxcode.com/terms.html): license, subscriptions and acceptable use
 
 ## Notes
 
