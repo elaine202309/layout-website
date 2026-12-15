@@ -74,7 +74,7 @@ Deployed to GitHub Pages:
   `index.html`, `how-to-use.html`, `support.html`, `privacy.html`, `terms.html`,
   `sitemap.xml`, `robots.txt`, `llms.txt`, and the JSON-LD blocks.
 - Google Search Console verification meta tag is in the home page `<head>`.
-- Analytics: Google Tag Manager container `GTM-W2CJPTF4` is embedded in the `<head>` of every page; the GA4 tag should be configured inside the GTM container. The privacy policy's "This website" section discloses this.
+- Analytics: Google Tag Manager container `GTM-W2CJPTF4` is embedded in the `<head>` of every page. The container holds the GA4 Google tag for measurement ID `G-JRKMP6PE15`; verified live `google-analytics.com/g/collect?...tid=G-JRKMP6PE15` requests. Do not also hard-code gtag.js for the same ID, or page views will be counted twice. The privacy policy's "This website" section discloses this.
 - The App Store links use `https://apps.apple.com/us/app/layout-for-photo-collage/id6752599385`.
 
 ## Content rules used
