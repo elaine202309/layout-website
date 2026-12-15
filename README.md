@@ -46,6 +46,7 @@ Source files live in `images/source/` and are gitignored.
 ```bash
 node tools/prepare-images.js   # screenshots -> WebP, logo mark, favicons, touch icon
 node tools/make-qr.js          # App Store QR -> images/qr-appstore.svg
+node tools/build-sitemap.js    # regenerate sitemap.xml from root HTML pages (skips 404)
 ```
 
 Regenerate the OG card with headless Chrome:
