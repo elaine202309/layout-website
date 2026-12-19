@@ -1088,11 +1088,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .guide-step {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 236px;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  gap: 36px;
   align-items: center;
-  margin: 0 0 26px;
-  padding: 34px 34px 34px 98px;
+  margin: 0 0 22px;
+  padding: 28px 30px 28px 92px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 26px;
@@ -1100,8 +1100,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .guide-step__num {
   position: absolute;
-  left: 30px;
-  top: 34px;
+  left: 28px;
+  top: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1121,31 +1121,31 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .guide-shot {
   margin: 0;
   width: 100%;
-  max-width: 236px;
+  max-width: 168px;
   justify-self: center;
 }
 .shot-frame {
   position: relative;
-  padding: 7px;
+  padding: 6px;
   background: #170d12;
-  border-radius: 32px;
-  box-shadow: 0 26px 48px -24px rgba(60, 20, 35, .42);
+  border-radius: 27px;
+  box-shadow: 0 22px 42px -22px rgba(60, 20, 35, .42);
 }
 .shot-frame::after {
   content: "";
   position: absolute;
-  top: 13px;
+  top: 11px;
   left: 50%;
   transform: translateX(-50%);
-  width: 28%;
-  height: 15px;
+  width: 26%;
+  height: 12px;
   border-radius: 999px;
   background: #170d12;
   z-index: 3;
 }
 .shot-canvas {
   position: relative;
-  border-radius: 25px;
+  border-radius: 21px;
   overflow: hidden;
 }
 .shot-canvas img { display: block; width: 100%; height: auto; }
@@ -1168,13 +1168,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .shot-export {
   position: relative;
-  padding: 8px;
+  padding: 7px;
   background: #fff;
-  border-radius: 22px;
-  box-shadow: 0 24px 44px -22px rgba(60, 20, 35, .4);
+  border-radius: 18px;
+  box-shadow: 0 22px 40px -22px rgba(60, 20, 35, .4);
   transform: rotate(-2deg);
 }
-.shot-export img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.shot-export img { display: block; width: 100%; height: auto; border-radius: 11px; }
 .shot-export__tag {
   position: absolute;
   left: 50%;
@@ -1193,8 +1193,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .guide-shot--export figcaption { margin-top: 24px; }
 
 @media (max-width: 900px) {
-  .guide-step { grid-template-columns: minmax(0, 1fr) 200px; gap: 26px; padding: 28px 24px 28px 84px; }
-  .guide-step__num { left: 22px; top: 28px; width: 42px; height: 42px; }
+  .guide-step { grid-template-columns: minmax(0, 1fr) 164px; gap: 24px; padding: 26px 22px 26px 82px; }
+  .guide-step__num { left: 20px; top: 26px; width: 42px; height: 42px; }
+  .guide-shot { max-width: 164px; }
 }
 
 .guide-tip {
@@ -1425,7 +1426,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .guide-step { grid-template-columns: 1fr; gap: 22px; padding: 24px 20px 28px; margin-bottom: 18px; border-radius: 22px; }
   .guide-step__num { position: static; width: 40px; height: 40px; border-radius: 12px; margin-bottom: 14px; }
   .prose .guide-step h2 { font-size: 23px; }
-  .guide-shot { max-width: 226px; }
+  .guide-shot { max-width: 176px; }
   .support-grid { grid-template-columns: 1fr; }
   .support-contact { padding: 28px 24px; }
   .support-contact h2 { font-size: 26px; }
