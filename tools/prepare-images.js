@@ -45,6 +45,8 @@ async function transparentMark() {
 (async () => {
   await webp(src("4.jpg"), "collage-editor.webp", 780);
   await webp(src("2.jpg"), "collage-quad.webp", 780);
+  await webp(src("3.jpg"), "collage-text.webp", 780);
+  await webp(src("5.jpg"), "collage-preview.webp", 780);
 
   // Clean 9:16 story collage cropped out of the full-screen preview shot.
   await sharp(src("5.jpg"))
@@ -53,7 +55,6 @@ async function transparentMark() {
     .webp({ quality: 86, effort: 5 })
     .toFile(out("collage-story.webp"));
   console.log("wrote collage-story.webp");
-
 
   await sharp(src("layout-icon-1024.png")).resize(180, 180).png().toFile(out("apple-touch-icon.png"));
   await sharp(src("layout-icon-1024.png")).resize(32, 32).png().toFile(out("favicon-32.png"));
