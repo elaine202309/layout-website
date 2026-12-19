@@ -75,6 +75,7 @@ Deployed to GitHub Pages:
   `sitemap.xml`, `robots.txt`, `llms.txt`, and the JSON-LD blocks.
 - Google Search Console verification meta tag is in the home page `<head>`.
 - Analytics: Google Tag Manager container `GTM-W2CJPTF4` is embedded in the `<head>` of every page. The container holds the GA4 Google tag for measurement ID `G-JRKMP6PE15`; verified live `google-analytics.com/g/collect?...tid=G-JRKMP6PE15` requests. Do not also hard-code gtag.js for the same ID, or page views will be counted twice. The privacy policy's "This website" section discloses this.
+- Cache busting: Cloudflare caches `css/style.css` at the edge for 4 hours (`Cache-Control: max-age=14400`). After changing CSS, bump `?v=YYYYMMDD` on the stylesheet link in all six HTML files so browsers and the CDN fetch the new file.
 - The App Store links use `https://apps.apple.com/us/app/layout-for-photo-collage/id6752599385`.
 
 ## Content rules used

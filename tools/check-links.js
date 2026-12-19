@@ -48,12 +48,13 @@ htmlFiles.forEach((file) => {
     }
     const [target, hash] = url.split("#");
     if (!target) continue;
-    const resolved = path.resolve(root, target);
+    const cleanTarget = target.split("?")[0];
+    const resolved = path.resolve(root, cleanTarget);
     if (!fs.existsSync(resolved)) {
       problems.push(`${file}: missing file ${target}`);
       continue;
     }
-    if (hash && target.endsWith(".html")) checkAnchor(file, "#" + hash, target + "#" + hash);
+    if (hash && cleanTarget.endsWith(".html")) checkAnchor(file, "#" + hash, cleanTarget + "#" + hash);
   }
 
   // canonical / og:url must be absolute https
