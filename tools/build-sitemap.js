@@ -1,4 +1,4 @@
-/* Regenerate sitemap.xml from the HTML pages at the repo root.
+/* Regenerate sitemap.xml from the HTML pages at the repo root and in blog/.
    Run: node tools/build-sitemap.js */
 const fs = require("fs");
 const path = require("path");
@@ -11,6 +11,8 @@ const today = new Date().toISOString().slice(0, 10);
 const pages = [
   { file: "index.html", loc: `${BASE}/`, changefreq: "monthly", priority: "1.0" },
   { file: "how-to-use.html", changefreq: "monthly", priority: "0.8" },
+  { file: "blog.html", changefreq: "monthly", priority: "0.7" },
+  { file: "blog/diagonal-photo-collage-instagram.html", changefreq: "monthly", priority: "0.7" },
   { file: "support.html", changefreq: "monthly", priority: "0.7" },
   { file: "privacy.html", changefreq: "yearly", priority: "0.3" },
   { file: "terms.html", changefreq: "yearly", priority: "0.3" }
@@ -20,7 +22,12 @@ const htmlFiles = fs
   .readdirSync(root)
   .filter((f) => f.endsWith(".html") && f !== "404.html");
 
-const missing = htmlFiles.filter((f) => !pages.some((p) => p.file === f));
+const blogDir = path.join(root, "blog");
+const blogFiles = fs.existsSync(blogDir)
+  ? fs.readdirSync(blogDir).filter((f) => f.endsWith(".html")).map((f) => `blog/${f}`)
+  : [];
+
+const missing = [...htmlFiles, ...blogFiles].filter((f) => !pages.some((p) => p.file === f));
 if (missing.length) {
   console.error("Add these pages to tools/build-sitemap.js: " + missing.join(", "));
   process.exit(1);

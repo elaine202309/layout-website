@@ -23,7 +23,9 @@ Development helpers:
 | File | Purpose |
 | --- | --- |
 | `index.html` | Hero, interactive layout wall (filter by photo count), features, 3-step flow, editor studio, FAQ, CTA |
-| `how-to-use.html` | 6-step guide, five tips, troubleshooting |
+| `how-to-use.html` | 6-step guide with per-step app screenshots, five tips, troubleshooting |
+| `blog.html` | Blog index |
+| `blog/diagonal-photo-collage-instagram.html` | First blog post: How to Make a Diagonal Photo Collage for Instagram on Your iPhone (2026-12-24) |
 | `support.html` | Contact, common issues, subscription & billing help |
 | `privacy.html` | Privacy Policy (effective 2026-12-14) |
 | `terms.html` | Terms of Use (effective 2026-12-14) |
@@ -46,7 +48,7 @@ Source files live in `images/source/` and are gitignored.
 ```bash
 node tools/prepare-images.js   # screenshots -> WebP, logo mark, favicons, touch icon
 node tools/make-qr.js          # App Store QR -> images/qr-appstore.svg
-node tools/build-sitemap.js    # regenerate sitemap.xml from root HTML pages (skips 404)
+node tools/build-sitemap.js    # regenerate sitemap.xml from root + blog/ HTML pages (skips 404)
 ```
 
 Regenerate the OG card with headless Chrome:
@@ -75,7 +77,8 @@ Deployed to GitHub Pages:
   `sitemap.xml`, `robots.txt`, `llms.txt`, and the JSON-LD blocks.
 - Google Search Console verification meta tag is in the home page `<head>`.
 - Analytics: Google Tag Manager container `GTM-W2CJPTF4` is embedded in the `<head>` of every page. The container holds the GA4 Google tag for measurement ID `G-JRKMP6PE15`; verified live `google-analytics.com/g/collect?...tid=G-JRKMP6PE15` requests. Do not also hard-code gtag.js for the same ID, or page views will be counted twice. The privacy policy's "This website" section discloses this.
-- Cache busting: Cloudflare caches `css/style.css` at the edge for 4 hours (`Cache-Control: max-age=14400`). After changing CSS, bump `?v=YYYYMMDD` on the stylesheet link in all six HTML files so browsers and the CDN fetch the new file.
+- Cache busting: Cloudflare caches `css/style.css` at the edge for 4 hours (`Cache-Control: max-age=14400`). After changing CSS, bump `?v=YYYYMMDD` on the stylesheet link in every HTML file (root pages + `blog/`) so browsers and the CDN fetch the new file.
+- Adding a blog post: create `blog/<slug>.html`, link it from `blog.html`, add it to `PAGES` in `tools/build-sitemap.js`, run the sitemap + link checkers, and update `llms.txt`. Put `Blog` in the header/footer nav of new pages.
 - The App Store links use `https://apps.apple.com/us/app/layout-for-photo-collage/id6752599385`.
 
 ## Content rules used

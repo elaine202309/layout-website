@@ -1,10 +1,19 @@
-/* Basic local link + asset + duplicate-id checker.
+/* Basic local link + asset + duplicate-id checker for root pages and blog/.
    Run: node tools/check-links.js */
 const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
-const htmlFiles = fs.readdirSync(root).filter((f) => f.endsWith(".html"));
+const htmlFiles = fs
+  .readdirSync(root)
+  .filter((f) => f.endsWith(".html"))
+  .concat(
+    fs.existsSync(path.join(root, "blog"))
+      ? fs.readdirSync(path.join(root, "blog")).filter((f) => f.endsWith(".html")).map((f) => "blog/" + f)
+      : []
+  );
+
+const relOf = (abs) => path.relative(root, abs).split(path.sep).join("/");
 const ids = new Map();
 const problems = [];
 
@@ -20,44 +29,32 @@ htmlFiles.forEach((file) => {
   ids.set(file, seen);
 });
 
-function checkAnchor(file, hash, label) {
-  if (!hash) return;
-  const target = hash.slice(1);
-  if (!target) return;
-  let targetFile = file;
-  let targetHash = target;
-  if (label.includes("#")) {
-    targetFile = label.split("#")[0] || file;
-    targetHash = label.split("#")[1] || "";
-  }
-  const set = ids.get(targetFile);
-  if (set && targetHash && !set.has(targetHash)) {
-    problems.push(`${file}: missing anchor #${targetHash} in ${targetFile}`);
-  }
-}
-
 htmlFiles.forEach((file) => {
+  const fileDir = path.dirname(path.join(root, file));
   const html = fs.readFileSync(path.join(root, file), "utf8");
   const attrRe = /\s(?:href|src)="([^"]+)"/g;
   let m;
   while ((m = attrRe.exec(html))) {
     const url = m[1];
-    if (/^(https?:|mailto:|tel:|data:|#)/.test(url)) {
-      if (url.startsWith("#")) checkAnchor(file, url, url);
-      continue;
-    }
-    const [target, hash] = url.split("#");
-    if (!target) continue;
-    const cleanTarget = target.split("?")[0];
-    const resolved = path.resolve(root, cleanTarget);
-    if (!fs.existsSync(resolved)) {
+    if (/^(https?:|mailto:|tel:|data:)/.test(url)) continue;
+
+    const hashIndex = url.indexOf("#");
+    const hash = hashIndex >= 0 ? url.slice(hashIndex + 1) : "";
+    const beforeHash = hashIndex >= 0 ? url.slice(0, hashIndex) : url;
+    const target = beforeHash.split("?")[0];
+
+    const resolved = target ? relOf(path.resolve(fileDir, target)) : file;
+    if (target && !fs.existsSync(path.resolve(fileDir, target))) {
       problems.push(`${file}: missing file ${target}`);
       continue;
     }
-    if (hash && cleanTarget.endsWith(".html")) checkAnchor(file, "#" + hash, cleanTarget + "#" + hash);
+    if (hash && resolved.endsWith(".html")) {
+      const set = ids.get(resolved);
+      if (set && !set.has(hash)) problems.push(`${file}: missing anchor #${hash} in ${resolved}`);
+    }
   }
 
-  // canonical / og:url must be absolute https
+  // canonical must be absolute https
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/);
   if (canonical && !/^https:\/\//.test(canonical[1])) {
     problems.push(`${file}: canonical is not absolute`);
