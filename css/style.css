@@ -1392,6 +1392,63 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--body);
 }
 .blog-note a { color: var(--pink-deep); font-weight: 700; }
+.blog-feature + .blog-feature { margin-top: 24px; }
+
+.nocrop-demo {
+  margin: 30px 0 36px;
+  padding: 24px 22px 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.nocrop-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.nocrop-panel { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.nocrop-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f7e5dd;
+  box-shadow: inset 0 0 0 1px rgba(60, 20, 35, .07);
+}
+.nocrop-canvas svg { position: absolute; display: block; }
+.nocrop-canvas--filled svg { width: 100%; height: auto; left: 0; top: 50%; transform: translateY(-50%); }
+.nocrop-canvas--fitted svg {
+  width: auto;
+  height: 84%;
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%);
+  border-radius: 5px;
+  box-shadow: 0 6px 14px rgba(60, 20, 35, .22);
+}
+.nocrop-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  font-weight: 600;
+}
+.nocrop-label strong { font-size: 13px; color: var(--ink); }
+.nocrop-demo figcaption {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  font-weight: 600;
+}
 
 @media (max-width: 900px) {
   .blog-feature { grid-template-columns: 1fr; }

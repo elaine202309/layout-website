@@ -26,6 +26,7 @@ Layout is a photo collage and editing app for iPhone. It cuts several photos int
 - [How to use](https://layout.mxcode.com/how-to-use.html): step-by-step collage guide and troubleshooting
 - [Blog](https://layout.mxcode.com/blog.html): practical collage guides
 - [How to Make a Diagonal Photo Collage for Instagram on Your iPhone](https://layout.mxcode.com/blog/diagonal-photo-collage-instagram.html): choosing a slanted cut, fitting every frame and exporting for feed or Stories
+- [How to Post the Full Photo in a Square Instagram Collage (No Cropping)](https://layout.mxcode.com/blog/no-crop-square-collage-instagram.html): fitting a full photo into a 1:1 canvas and choosing a background fill
 - [Support](https://layout.mxcode.com/support.html): contact and subscription help
 - [Privacy](https://layout.mxcode.com/privacy.html): photos are processed on the iPhone and are not uploaded
 - [Terms](https://layout.mxcode.com/terms.html): license, subscriptions and acceptable use
