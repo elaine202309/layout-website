@@ -48,10 +48,13 @@ Development helpers:
 Source files live in `images/source/` and are gitignored.
 
 ```bash
+node tools/make-twosplit.js    # IMG_8767.PNG -> before/after graded screenshot in images/source
 node tools/prepare-images.js   # screenshots -> WebP, logo mark, favicons, touch icon
 node tools/make-qr.js          # App Store QR -> images/qr-appstore.svg
 node tools/build-sitemap.js    # regenerate sitemap.xml from root + blog/ HTML pages (skips 404)
 ```
+
+Note: `images/collage-twosplit.webp` is the before/after version of the user-supplied `IMG_8767.PNG` (muted cool "Before" left half, warm vivid "After" right half, BEFORE/AFTER pills). Run `make-twosplit.js` before `prepare-images.js` if the source screenshot changes. HTML references it with `?v=20261228` to bust the Cloudflare image cache; bump that query if the WebP is re-exported.
 
 Regenerate the OG card with headless Chrome:
 

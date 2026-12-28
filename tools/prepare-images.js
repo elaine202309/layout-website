@@ -47,7 +47,7 @@ async function transparentMark() {
   await webp(src("2.jpg"), "collage-quad.webp", 780);
   await webp(src("3.jpg"), "collage-text.webp", 780);
   await webp(src("5.jpg"), "collage-preview.webp", 780);
-  await webp(src("IMG_8767.PNG"), "collage-twosplit.webp", 780);
+  await webp(src("IMG_8767-before-after.png"), "collage-twosplit.webp", 780);
 
   // Clean 9:16 story collage cropped out of the full-screen preview shot.
   await sharp(src("5.jpg"))
