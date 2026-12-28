@@ -12,6 +12,7 @@ const pages = [
   { file: "index.html", loc: `${BASE}/`, changefreq: "monthly", priority: "1.0" },
   { file: "how-to-use.html", changefreq: "monthly", priority: "0.8" },
   { file: "blog.html", changefreq: "monthly", priority: "0.7" },
+  { file: "blog/before-and-after-collage-instagram-story.html", changefreq: "monthly", priority: "0.7" },
   { file: "blog/no-crop-square-collage-instagram.html", changefreq: "monthly", priority: "0.7" },
   { file: "blog/diagonal-photo-collage-instagram.html", changefreq: "monthly", priority: "0.7" },
   { file: "support.html", changefreq: "monthly", priority: "0.7" },

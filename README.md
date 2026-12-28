@@ -25,6 +25,7 @@ Development helpers:
 | `index.html` | Hero, interactive layout wall (filter by photo count), features, 3-step flow, editor studio, FAQ, CTA |
 | `how-to-use.html` | 6-step guide with per-step app screenshots, five tips, troubleshooting |
 | `blog.html` | Blog index |
+| `blog/before-and-after-collage-instagram-story.html` | Blog post: How to Make a Before-and-After Collage for Instagram Stories (2026-12-28) |
 | `blog/no-crop-square-collage-instagram.html` | Blog post: How to Post the Full Photo in a Square Instagram Collage (No Cropping) (2026-12-26) |
 | `blog/diagonal-photo-collage-instagram.html` | First blog post: How to Make a Diagonal Photo Collage for Instagram on Your iPhone (2026-12-24) |
 | `support.html` | Contact, common issues, subscription & billing help |
