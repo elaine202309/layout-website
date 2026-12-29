@@ -1301,6 +1301,40 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .prose--article { max-width: 780px; }
 
+.article-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin: 22px 0 0;
+  padding: 18px 20px 18px 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.article-cta__copy { flex: 1 1 300px; min-width: 0; }
+.article-cta strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 15.5px;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.article-cta span {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.article-cta .btn { flex: none; }
+.prose .article-cta .btn {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .article-shot { margin: 32px auto 36px; max-width: 228px; }
 .article-shot figcaption {
   margin-top: 12px;
